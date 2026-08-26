@@ -1,5 +1,6 @@
 {
   inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
   };
   outputs =
@@ -31,6 +32,8 @@
           devShells.default = pkgs.mkShell {
             nativeBuildInputs = with pkgs; [
               just
+              nixfmt-tree
+              statix
             ];
           };
         };
