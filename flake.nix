@@ -1,16 +1,41 @@
 {
   inputs = {
-    utils.url = "github:numtide/flake-utils";
+    flake-parts.url = "github:hercules-ci/flake-parts";
   };
-  outputs = { self, nixpkgs, utils }: utils.lib.eachDefaultSystem (system:
-    let
-      pkgs = nixpkgs.legacyPackages.${system};
-    in
-    {
-      devShell = pkgs.mkShell {
-        buildInputs = with pkgs; [
-        ];
-      };
-    }
-  );
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      flake-parts,
+    }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      # Internal modules
+      imports = [ ];
+      # Define our possible machine configs
+      systems = [
+        "x86_64-linux" # WSL, Home PC
+        "aarch64-darwin" # Macbook
+      ];
+
+      # System-dependent attributes
+      perSystem =
+        {
+          config,
+          self',
+          inputs',
+          pkgs,
+          system,
+          ...
+        }:
+        {
+          devShells.default = pkgs.mkShell {
+            nativeBuildInputs = with pkgs; [
+              just
+            ];
+          };
+        };
+
+      # System-independent attributes
+      flake = { };
+    };
 }
