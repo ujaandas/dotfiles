@@ -20,3 +20,17 @@ test: check lint
 # Update flake.lock dependencies
 update:
     nix flake update
+
+# Switch the current host to the flake configuration
+switch:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "$(uname -s)" in
+      Darwin) exec nh darwin switch .#macbook ;;
+      Linux)  exec nh os switch .#wsl ;;
+      *) echo "unsupported OS: $(uname -s)" >&2; exit 1 ;;
+    esac
+
+# Clean old Nix generations and garbage
+clean:
+    nh clean all
