@@ -41,8 +41,6 @@
       specialArgs = inputs // {
         inherit username;
       };
-
-      cliPackages = import ./lib/cli-packages.nix;
     in
     {
       darwinConfigurations.macbook = darwin.lib.darwinSystem {
@@ -86,20 +84,6 @@
         system = ./modules/darwin/system.nix;
         homebrew = ./modules/darwin/homebrew.nix;
       };
-
-      packages = forEachSystem (
-        pkgs:
-        let
-          cli = pkgs.buildEnv {
-            name = "cli-tools";
-            paths = cliPackages pkgs;
-          };
-        in
-        {
-          inherit cli;
-          default = cli;
-        }
-      );
 
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {

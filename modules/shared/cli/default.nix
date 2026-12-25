@@ -9,5 +9,16 @@
     ./zsh.nix
   ];
 
-  home.packages = import ../../../lib/cli-packages.nix pkgs;
+  home.packages = with pkgs; [
+    bat
+    btop
+    cowsay
+    eza
+    fd
+    nixd
+    nixfmt
+    ripgrep
+    wget
+    zsh
+  ];
 }
