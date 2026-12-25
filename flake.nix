@@ -1,44 +1,77 @@
 {
+  description = "Nix-first dotfiles";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
+
   outputs =
     inputs@{
       self,
       nixpkgs,
-      flake-parts,
+      home-manager,
+      darwin,
+      wsl,
+      ...
     }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      # Internal modules
-      imports = [ ];
-      # Define our possible machine configs
+    let
+      username = "ooj";
       systems = [
-        "x86_64-linux" # WSL, Home PC
-        "aarch64-darwin" # Macbook
+        "aarch64-darwin"
+        "x86_64-linux"
       ];
 
-      # System-dependent attributes
-      perSystem =
-        {
-          config,
-          self',
-          inputs',
-          pkgs,
-          system,
-          ...
-        }:
-        {
-          devShells.default = pkgs.mkShell {
-            nativeBuildInputs = with pkgs; [
-              just
-              nixfmt-tree
-              statix
-            ];
-          };
-        };
+      forEachSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-      # System-independent attributes
-      flake = { };
+      specialArgs = inputs // {
+        inherit username;
+      };
+    in
+    {
+      darwinConfigurations.macbook = darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        inherit specialArgs;
+        modules = [
+          home-manager.darwinModules.home-manager
+          ./hosts/macbook
+        ];
+      };
+
+      nixosConfigurations.wsl = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        inherit specialArgs;
+        modules = [
+          wsl.nixosModules.default
+          home-manager.nixosModules.home-manager
+          ./hosts/wsl
+        ];
+      };
+
+      devShells = forEachSystem (pkgs: {
+        default = pkgs.mkShell {
+          packages = with pkgs; [
+            just
+            nixfmt-tree
+            statix
+          ];
+        };
+      });
+
+      formatter = forEachSystem (pkgs: pkgs.nixfmt-tree);
     };
 }
