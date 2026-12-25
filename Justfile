@@ -1,3 +1,5 @@
+set positional-arguments
+
 # Show available recipes
 default:
     @just --list
@@ -21,13 +23,13 @@ test: check lint
 update:
     nix flake update
 
-# Switch the current host to the flake configuration
-switch:
+# Switch the current host to a flake host configuration
+switch host:
     #!/usr/bin/env bash
     set -euo pipefail
     case "$(uname -s)" in
-      Darwin) exec nh darwin switch .#macbook ;;
-      Linux)  exec nh os switch .#wsl ;;
+      Darwin) exec nh darwin switch ".#$1" ;;
+      Linux)  exec nh os switch ".#$1" ;;
       *) echo "unsupported OS: $(uname -s)" >&2; exit 1 ;;
     esac
 
