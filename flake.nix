@@ -62,6 +62,29 @@
         ];
       };
 
+      homeManagerModules = {
+        default = ./modules/shared;
+        cli = ./modules/shared/cli;
+        gui = ./modules/shared/gui;
+        zsh = ./modules/shared/cli/zsh.nix;
+        tmux = ./modules/shared/cli/tmux.nix;
+        vim = ./modules/shared/cli/vim.nix;
+        kitty = ./modules/shared/gui/kitty.nix;
+        vscodium = ./modules/shared/gui/vscodium.nix;
+      };
+
+      nixosModules = {
+        default = ./modules/nixos;
+        common = ./modules/common.nix;
+      };
+
+      darwinModules = {
+        default = ./modules/darwin;
+        common = ./modules/common.nix;
+        system = ./modules/darwin/system.nix;
+        homebrew = ./modules/darwin/homebrew.nix;
+      };
+
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
