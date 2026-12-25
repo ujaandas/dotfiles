@@ -14,13 +14,20 @@
     home = "/Users/${username}";
   };
 
-  home-manager.users.${username} = {
-    imports = [
-      ../../modules/shared/cli
-      ../../modules/shared/gui/kitty.nix
-      ../../modules/shared/gui/vscodium.nix
-    ];
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit username; };
+    backupFileExtension = "bak";
 
-    home.stateVersion = "26.11";
+    users.${username} = {
+      imports = [
+        ../../modules/shared/cli
+        ../../modules/shared/gui/kitty.nix
+        ../../modules/shared/gui/vscodium.nix
+      ];
+
+      home.stateVersion = "26.11";
+    };
   };
 }
