@@ -103,6 +103,7 @@ in
                 nixfmt
                 wget
                 cowsay
+                opencode
               ]
             ))
 
@@ -111,7 +112,6 @@ in
               with pkgs;
               [
                 firefox-unwrapped
-                discord
                 zoom-us
               ]
             ))

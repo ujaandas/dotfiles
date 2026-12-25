@@ -20,6 +20,7 @@ in
       program = "zsh";
       attrs = {
         enable = true;
+        dotDir = "${config.home-manager.users.${dotUsername}.xdg.configHome}/zsh";
 
         # basic stuff
         autocd = true;

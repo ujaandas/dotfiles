@@ -33,6 +33,7 @@
     # Not on nixpkgs, use Homebrew cask
     extraCasks = [
       "alfred"
+      "sikarugir"
     ];
   };
 }

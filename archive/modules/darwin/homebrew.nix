@@ -4,6 +4,7 @@
   homebrew-core,
   homebrew-cask,
   homebrew-bundle,
+  sikarugir,
   ...
 }:
 let
@@ -35,9 +36,14 @@ in
         "homebrew/homebrew-core" = homebrew-core;
         "homebrew/homebrew-cask" = homebrew-cask;
         "homebrew/homebrew-bundle" = homebrew-bundle;
+        "sikarugir-app/homebrew-sikarugir" = sikarugir;
       };
 
-      mutableTaps = false; # Declaratively manage taps
+      trust.taps = [
+        "sikarugir-app/homebrew-sikarugir"
+      ];
+
+      mutableTaps = true; # Declaratively manage taps
     };
 
     homebrew = {
