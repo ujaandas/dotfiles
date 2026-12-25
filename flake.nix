@@ -62,25 +62,16 @@
         ];
       };
 
-      homeManagerModules =
-        let
-          directoryModules =
-            dir:
-            nixpkgs.lib.mapAttrs'
-              (name: _: nixpkgs.lib.nameValuePair (nixpkgs.lib.removeSuffix ".nix" name) (dir + "/${name}"))
-              (
-                nixpkgs.lib.filterAttrs (
-                  name: type: type == "regular" && nixpkgs.lib.hasSuffix ".nix" name && name != "default.nix"
-                ) (builtins.readDir dir)
-              );
-        in
-        {
-          default = ./modules/shared/cli;
-          gui = ./modules/shared/gui;
-          all = ./modules/shared;
-        }
-        // directoryModules ./modules/shared/cli
-        // directoryModules ./modules/shared/gui;
+      homeManagerModules = {
+        default = ./modules/shared/cli;
+        gui = ./modules/shared/gui;
+        all = ./modules/shared;
+        zsh = ./modules/shared/cli/zsh.nix;
+        tmux = ./modules/shared/cli/tmux.nix;
+        vim = ./modules/shared/cli/vim.nix;
+        kitty = ./modules/shared/gui/kitty.nix;
+        vscodium = ./modules/shared/gui/vscodium.nix;
+      };
 
       nixosModules = {
         default = ./modules/nixos;
