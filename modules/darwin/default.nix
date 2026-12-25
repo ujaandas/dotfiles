@@ -1,6 +1,6 @@
 { ... }: {
   imports = [
-    ../shared/system.nix
+    ../common.nix
     ./homebrew.nix
     ./system.nix
   ];

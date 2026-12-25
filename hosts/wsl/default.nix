@@ -22,8 +22,8 @@
 
   home-manager.users.${username} = {
     imports = [
-      ../../modules/shared
-      ../../modules/gui/vscodium.nix
+      ../../modules/shared/cli
+      ../../modules/shared/gui/vscodium.nix
     ];
 
     home.stateVersion = "26.11";

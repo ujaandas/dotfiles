@@ -1,5 +1,5 @@
 { ... }: {
   imports = [
-    ../shared/system.nix
+    ../common.nix
   ];
 }
