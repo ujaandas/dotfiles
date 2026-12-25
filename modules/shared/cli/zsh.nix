@@ -49,6 +49,8 @@
 
     settings = {
       add_newline = true;
+      scan_timeout = 10;
+      command_timeout = 100;
       format = "$directory$git_branch$git_status$cmd_duration\n$character";
       right_format = "$time";
       palette = "catppuccin_mocha";
@@ -75,6 +77,7 @@
       git_status = {
         style = "fg:subtext0";
         format = " [$all_status$ahead_behind]($style)";
+        ignore_submodules = true;
         ahead = "⇡";
         behind = "⇣";
         diverged = "⇣⇡";
