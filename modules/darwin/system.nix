@@ -62,22 +62,38 @@
       };
 
       trackpad = {
-        ActuationStrength = 1; # enable silent clicking
-        Clicking = true; # enable tap to click
-        TrackpadRightClick = true; # enable trackpad right click (vs using control)
-        TrackpadThreeFingerTapGesture = 2; # look up word
+        Clicking = true;
+        Dragging = false;
+        TrackpadRightClick = true;
+        TrackpadThreeFingerDrag = false;
+
+        ActuationStrength = 1; # 1 = default, 0 = silent clicking
+        FirstClickThreshold = 1;
+        SecondClickThreshold = 1;
+        ActuateDetents = true;
+        DragLock = false;
+        ForceSuppressed = false;
+        TrackpadCornerSecondaryClick = 0;
+
+        TrackpadThreeFingerTapGesture = 2;
+        TrackpadTwoFingerDoubleTapGesture = true;
+        TrackpadTwoFingerFromRightEdgeSwipeGesture = 0;
+
+        # Swipe between full-screen apps/spaces with three fingers
+        TrackpadThreeFingerHorizSwipeGesture = 2;
+        TrackpadThreeFingerVertSwipeGesture = 2;
+
+        # Disable four-finger gestures
+        TrackpadFourFingerHorizSwipeGesture = 0;
+        TrackpadFourFingerPinchGesture = 0;
+        TrackpadFourFingerVertSwipeGesture = 0;
+
+        TrackpadMomentumScroll = true;
+        TrackpadPinch = true;
+        TrackpadRotate = true;
       };
 
       CustomUserPreferences = {
-        "com.apple.AppleMultitouchTrackpad" = {
-          TrackpadThreeFingerHorizSwipeGesture = 0; # disable horizontal swipe
-          TrackpadThreeFingerVertSwipeGesture = 2; # swipe up for mission ctrl
-          # disable 4 finger stuff
-          TrackpadFourFingerHorizSwipeGesture = 0;
-          TrackpadFourFingerPinchGesture = 0;
-          TrackpadFourFingerVertSwipeGesture = 0;
-        };
-
         "com.apple.desktopservices" = {
           # dont create dsstore on network/usb drives
           DSDontWriteNetworkStores = true;
