@@ -1,0 +1,90 @@
+/* Zen-inspired Catppuccin Mocha chrome for Firefox. */
+
+:root {
+  --zen-crust: #11111b;
+  --zen-mantle: #181825;
+  --zen-base: #1e1e2e;
+  --zen-surface0: #313244;
+  --zen-surface1: #45475a;
+  --zen-overlay0: #6c7086;
+  --zen-subtext0: #a6adc8;
+  --zen-text: #cdd6f4;
+  --zen-lavender: #b4befe;
+  --zen-blue: #89b4fa;
+  --zen-red: #f38ba8;
+  --zen-border: #45475a;
+}
+
+/* Browser chrome palette */
+:root {
+  --lwt-accent-color: var(--zen-base) !important;
+  --lwt-text-color: var(--zen-text) !important;
+  --toolbar-bgcolor: var(--zen-mantle) !important;
+  --toolbar-color: var(--zen-text) !important;
+  --toolbarbutton-icon-fill: var(--zen-subtext0) !important;
+  --toolbarbutton-hover-background: var(--zen-surface0) !important;
+  --toolbarbutton-active-background: var(--zen-surface1) !important;
+  --tab-selected-bgcolor: var(--zen-surface0) !important;
+  --tab-selected-textcolor: var(--zen-text) !important;
+  --tab-border-radius: 8px !important;
+  --toolbar-field-background-color: var(--zen-surface0) !important;
+  --toolbar-field-focus-background-color: var(--zen-surface0) !important;
+  --toolbar-field-color: var(--zen-text) !important;
+  --toolbar-field-focus-color: var(--zen-text) !important;
+  --toolbar-field-border-color: var(--zen-border) !important;
+  --arrowpanel-background: var(--zen-base) !important;
+  --arrowpanel-color: var(--zen-text) !important;
+  --arrowpanel-border-color: var(--zen-border) !important;
+  --panel-separator-color: var(--zen-surface1) !important;
+  --sidebar-background-color: var(--zen-mantle) !important;
+  --sidebar-text-color: var(--zen-text) !important;
+  --sidebar-border-color: var(--zen-surface0) !important;
+}
+
+/* Rounded URL/search bars */
+#urlbar-background,
+#searchbar {
+  border-radius: 10px !important;
+  border: 1px solid var(--zen-border) !important;
+  box-shadow: none !important;
+}
+
+#urlbar:is([focused="true"], [breakout]) #urlbar-background {
+  border-color: var(--zen-lavender) !important;
+}
+
+/* Compact rounded vertical tabs */
+#tabbrowser-tabs {
+  scrollbar-width: none !important;
+}
+
+#tabbrowser-tabs .tab-background {
+  border-radius: 8px !important;
+  margin-inline: 4px !important;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease !important;
+}
+
+#tabbrowser-tabs .tab:is([selected]) .tab-background {
+  box-shadow: inset 2px 0 0 var(--zen-lavender) !important;
+}
+
+#vertical-tabs,
+#sidebar-main {
+  background: var(--zen-mantle) !important;
+}
+
+/* Smooth chrome transitions */
+#navigator-toolbox,
+#sidebar-main,
+#tabbrowser-tabs .tab-background {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    opacity 120ms ease !important;
+}
+
+toolbarseparator {
+  border-color: var(--zen-surface1) !important;
+}

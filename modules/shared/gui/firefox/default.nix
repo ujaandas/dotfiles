@@ -50,7 +50,8 @@
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
-      userChrome = builtins.readFile ./autohide_toolbox.css;
+      userChrome = builtins.readFile ./autohide_toolbox.css + "\n" + builtins.readFile ./zen.css;
+      userContent = builtins.readFile ./userContent.css;
     };
   };
 }
