@@ -14,6 +14,11 @@
     defaultUser = username;
   };
 
+  programs.nix-ld.enable = true;
+
+  boot.enableContainers = true;
+  virtualisation.containers.enable = true;
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
