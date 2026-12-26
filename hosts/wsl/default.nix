@@ -14,12 +14,6 @@
     defaultUser = username;
   };
 
-  users.users.${username} = {
-    name = username;
-    isNormalUser = true;
-    home = "/home/${username}";
-  };
-
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
