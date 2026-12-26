@@ -134,15 +134,11 @@
         askForPasswordDelay = 0;
       };
 
-      screencapture = {
-        # screenshots default to desktop as png
-        location = "~/Desktop";
-        type = "png";
-      };
-
       CustomUserPreferences = {
+        # nix-darwin has no typed options for all screencapture keys
         "com.apple.screencapture" = {
-          # nix-darwin has no options for these screencapture keys
+          location = "~/Desktop"; # screenshots default to desktop
+          type = "png";
           style = "display";
           video = true;
         };
