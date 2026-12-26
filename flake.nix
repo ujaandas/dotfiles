@@ -76,6 +76,7 @@
         vim = ./modules/shared/cli/vim.nix;
         kitty = ./modules/shared/gui/kitty.nix;
         firefox = ./modules/shared/gui/firefox.nix;
+        discord = ./modules/shared/gui/discord.nix;
       };
 
       nixosModules = {

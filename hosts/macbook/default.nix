@@ -10,6 +10,9 @@
 
   system.stateVersion = 7;
 
+  # Discord Phoenix is unfree; allow only this package by name.
+  nixpkgs.config.allowUnfreePredicate = pkg: pkgs.lib.getName pkg == "discord-phoenix";
+
   networking = {
     hostName = "macbook";
     computerName = "macbook";
@@ -25,6 +28,7 @@
     users.${username} = {
       imports = [
         ../../modules/shared/cli
+        ../../modules/shared/gui/discord.nix
         ../../modules/shared/gui/firefox.nix
         ../../modules/shared/gui/kitty.nix
       ];
