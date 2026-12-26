@@ -1,6 +1,5 @@
 {
   self ? { },
-  username ? "ooj",
   ...
 }:
 {
@@ -8,7 +7,6 @@
   security.pam.services.sudo_local.touchIdAuth = true;
 
   system = {
-    primaryUser = username;
     configurationRevision = self.rev or self.dirtyRev or null;
 
     startup.chime = true; # fun!

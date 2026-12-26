@@ -1,6 +1,6 @@
 {
   lib,
-  username ? "ooj",
+  username,
   ...
 }:
 {
@@ -9,6 +9,8 @@
     ./borders.nix
     ./system.nix
   ];
+
+  system.primaryUser = username;
 
   home-manager = {
     sharedModules = [

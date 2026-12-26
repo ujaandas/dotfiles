@@ -1,7 +1,7 @@
 {
   lib,
   pkgs,
-  username ? "ooj",
+  username,
   ...
 }:
 {
