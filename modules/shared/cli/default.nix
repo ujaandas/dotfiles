@@ -4,6 +4,7 @@
 }:
 {
   imports = [
+    ./eza.nix
     ./fzf.nix
     ./git.nix
     ./lazygit.nix
@@ -28,7 +29,6 @@
 
   programs = {
     home-manager.enable = true;
-    eza.enable = true;
     bat = {
       enable = true;
       config.theme = "Catppuccin Mocha";

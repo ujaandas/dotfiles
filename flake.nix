@@ -66,6 +66,7 @@
         gui = ./modules/shared/gui;
         all = ./modules/shared;
         zsh = ./modules/shared/cli/zsh.nix;
+        eza = ./modules/shared/cli/eza.nix;
         fzf = ./modules/shared/cli/fzf.nix;
         git = ./modules/shared/cli/git.nix;
         lazygit = ./modules/shared/cli/lazygit.nix;
