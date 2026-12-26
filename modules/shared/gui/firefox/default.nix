@@ -49,6 +49,8 @@
         # Needed for userChrome/userContent customizations
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
+
+      userChrome = builtins.readFile ./autohide_toolbox.css;
     };
   };
 }
