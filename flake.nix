@@ -66,6 +66,7 @@
         gui = ./modules/shared/gui;
         all = ./modules/shared;
         zsh = ./modules/shared/cli/zsh.nix;
+        fzf = ./modules/shared/cli/fzf.nix;
         tmux = ./modules/shared/cli/tmux.nix;
         vim = ./modules/shared/cli/vim.nix;
         kitty = ./modules/shared/gui/kitty.nix;

@@ -37,7 +37,6 @@
 
     initContent = lib.mkBefore ''
       export EDITOR=vim
-      export FZF_DEFAULT_COMMAND="fd --type f"
       eval "$(zoxide init zsh)"
       eval "$(direnv hook zsh)"
     '';
