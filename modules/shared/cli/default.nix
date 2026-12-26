@@ -5,6 +5,7 @@
 {
   imports = [
     ./fzf.nix
+    ./git.nix
     ./lazygit.nix
     ./tmux.nix
     ./vim.nix
