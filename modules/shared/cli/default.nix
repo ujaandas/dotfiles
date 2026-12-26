@@ -5,6 +5,7 @@
 {
   imports = [
     ./eza.nix
+    ./fastfetch.nix
     ./fzf.nix
     ./git.nix
     ./lazygit.nix
