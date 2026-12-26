@@ -151,10 +151,6 @@
         error_symbol = "[❯](bold fg:red)";
         vimcmd_symbol = "[❮](bold fg:lavender)";
       };
-
-      transient_prompt = {
-        format = "[❯ ](bold fg:lavender)";
-      };
     };
   };
 }
