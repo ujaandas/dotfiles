@@ -9,6 +9,8 @@
 
   system.stateVersion = "26.11";
 
+  networking.hostName = "wsl";
+
   wsl = {
     enable = true;
     defaultUser = username;

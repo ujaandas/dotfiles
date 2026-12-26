@@ -10,6 +10,12 @@
 
   system.stateVersion = 7;
 
+  networking = {
+    hostName = "macbook";
+    computerName = "macbook";
+    localHostName = "macbook";
+  };
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
