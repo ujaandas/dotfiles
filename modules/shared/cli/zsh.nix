@@ -82,8 +82,6 @@
 
     initContent = lib.mkBefore ''
       export EDITOR=vim
-      eval "$(zoxide init zsh)"
-      eval "$(direnv hook zsh)"
     '';
   };
 
