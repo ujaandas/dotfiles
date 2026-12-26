@@ -20,6 +20,7 @@
     cowsay
     eza
     fd
+    mullvad
     nixfmt
     ripgrep
     wget
