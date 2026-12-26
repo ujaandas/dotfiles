@@ -67,6 +67,7 @@
         all = ./modules/shared;
         zsh = ./modules/shared/cli/zsh.nix;
         fzf = ./modules/shared/cli/fzf.nix;
+        lazygit = ./modules/shared/cli/lazygit.nix;
         tmux = ./modules/shared/cli/tmux.nix;
         vim = ./modules/shared/cli/vim.nix;
         kitty = ./modules/shared/gui/kitty.nix;
