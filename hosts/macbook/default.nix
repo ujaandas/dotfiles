@@ -10,8 +10,8 @@
 
   system.stateVersion = 7;
 
-  # Discord Phoenix is unfree; allow only this package by name.
-  nixpkgs.config.allowUnfreePredicate = pkg: pkgs.lib.getName pkg == "discord-phoenix";
+  # Discord is unfree; allow only this package by name.
+  nixpkgs.config.allowUnfreePredicate = pkg: pkgs.lib.getName pkg == "discord";
 
   networking = {
     hostName = "macbook";
