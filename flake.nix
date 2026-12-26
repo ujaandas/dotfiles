@@ -88,6 +88,7 @@
         default = ./modules/darwin;
         borders = ./modules/darwin/borders.nix;
         common = ./modules/common.nix;
+        mullvad = ./modules/darwin/mullvad.nix;
         system = ./modules/darwin/system.nix;
       };
 
