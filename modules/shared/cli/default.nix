@@ -9,6 +9,7 @@
     ./fzf.nix
     ./git.nix
     ./lazygit.nix
+    ./opencode.nix
     ./tmux.nix
     ./vim.nix
     ./zsh.nix
@@ -25,7 +26,6 @@
     ripgrep
     wget
     zsh
-    opencode
   ];
 
   xdg.enable = true;

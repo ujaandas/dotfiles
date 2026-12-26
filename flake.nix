@@ -71,6 +71,7 @@
         fzf = ./modules/shared/cli/fzf.nix;
         git = ./modules/shared/cli/git.nix;
         lazygit = ./modules/shared/cli/lazygit.nix;
+        opencode = ./modules/shared/cli/opencode.nix;
         tmux = ./modules/shared/cli/tmux.nix;
         vim = ./modules/shared/cli/vim.nix;
         kitty = ./modules/shared/gui/kitty.nix;
