@@ -32,6 +32,8 @@ _: {
     };
 
     settings = {
+      background_opacity = 0.92;
+      dynamic_background_opacity = true;
       scrollback_lines = 10000;
       enable_audio_bell = false;
       update_check_interval = 0;
@@ -39,6 +41,8 @@ _: {
       tab_bar_edge = "bottom";
       tab_bar_style = "powerline";
       window_border_width = 2;
+      window_padding_width = 4;
+      cursor_trail = 3;
     };
   };
 }
