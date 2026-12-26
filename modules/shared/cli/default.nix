@@ -24,6 +24,7 @@
     ripgrep
     wget
     zsh
+    opencode
   ];
 
   xdg.enable = true;
