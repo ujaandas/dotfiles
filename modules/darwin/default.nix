@@ -6,6 +6,7 @@
 {
   imports = [
     ../common.nix
+    ./borders.nix
     ./system.nix
   ];
 

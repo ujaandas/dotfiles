@@ -85,6 +85,7 @@
 
       darwinModules = {
         default = ./modules/darwin;
+        borders = ./modules/darwin/borders.nix;
         common = ./modules/common.nix;
         system = ./modules/darwin/system.nix;
       };
