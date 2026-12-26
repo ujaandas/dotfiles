@@ -15,7 +15,6 @@
     cowsay
     eza
     fd
-    nixd
     nixfmt
     ripgrep
     wget
