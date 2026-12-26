@@ -70,6 +70,7 @@
         tmux = ./modules/shared/cli/tmux.nix;
         vim = ./modules/shared/cli/vim.nix;
         kitty = ./modules/shared/gui/kitty.nix;
+        firefox = ./modules/shared/gui/firefox.nix;
         vscodium = ./modules/shared/gui/vscodium.nix;
       };
 
