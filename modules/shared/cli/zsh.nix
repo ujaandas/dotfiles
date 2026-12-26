@@ -1,5 +1,4 @@
 {
-  lib,
   pkgs,
   ...
 }:
@@ -79,10 +78,6 @@
       cd = "z";
       cdo = "cd";
     };
-
-    initContent = lib.mkBefore ''
-      export EDITOR=vim
-    '';
   };
 
   programs.starship = {

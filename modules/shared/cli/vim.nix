@@ -5,6 +5,7 @@
 {
   programs.vim = {
     enable = true;
+    defaultEditor = true;
 
     plugins = with pkgs.vimPlugins; [
       catppuccin-vim
@@ -21,6 +22,8 @@
       mouse = "a";
       copyindent = true;
       background = "dark";
+      hidden = true;
+      history = 1000;
     };
 
     extraConfig = ''
@@ -52,8 +55,6 @@
       set diffopt=iwhite
       set tabpagemax=100
       set whichwrap=bs<>[]
-      set hidden
-      set history=1000
       set clipboard=unnamedplus
 
       " Leader key

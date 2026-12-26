@@ -6,6 +6,7 @@
   programs.tmux = {
     enable = true;
     terminal = "tmux-256color";
+    mouse = true;
 
     plugins = with pkgs; [
       {
@@ -26,7 +27,6 @@
 
     extraConfig = ''
       set -ga terminal-overrides ",*:RGB"
-      set -g mouse on
     '';
   };
 }
