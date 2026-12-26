@@ -1,0 +1,43 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32.1.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Evaluate flake
+        run: nix flake check --all-systems --no-build
+
+      - name: Lint
+        run: nix develop . --command just lint
+
+      - name: Check formatting
+        run: nix develop . --command treefmt --ci --walk git
+
+      - name: Evaluate host configuration
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            nix eval .#darwinConfigurations.macbook.config.system.build.toplevel.drvPath
+          else
+            nix eval .#nixosConfigurations.wsl.config.system.build.toplevel.drvPath
+          fi
