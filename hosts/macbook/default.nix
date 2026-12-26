@@ -27,7 +27,6 @@
         ../../modules/shared/cli
         ../../modules/shared/gui/firefox.nix
         ../../modules/shared/gui/kitty.nix
-        ../../modules/shared/gui/vscodium.nix
       ];
 
       home.packages = [ pkgs.rectangle ];
