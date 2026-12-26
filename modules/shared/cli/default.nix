@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   ...
 }:
@@ -36,10 +35,7 @@
       enableZshIntegration = true;
     };
 
-    nh = {
-      enable = true;
-      flake = "${config.home.homeDirectory}/Dev/Dotfiles";
-    };
+    nh.enable = true;
 
     direnv = {
       enable = true;
