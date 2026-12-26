@@ -1,7 +1,39 @@
 {
+  config,
+  lib,
   self ? { },
   ...
 }:
+let
+  user = config.system.primaryUser;
+  runAsUser =
+    cmd:
+    ''launchctl asuser "$(id -u -- ${lib.escapeShellArg user})" sudo --user=${lib.escapeShellArg user} -- ${cmd}'';
+
+  # System Settings mirrors trackpad preferences into ByHost/.GlobalPreferences.<UUID>.plist.
+  # Keep these in sync with system.defaults.trackpad and NSGlobalDomain mouse.tapBehavior.
+  hostTrackpadWrites = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList
+      (key: value: runAsUser "defaults -currentHost write NSGlobalDomain ${key} ${value}")
+      {
+        "com.apple.trackpad.threeFingerHorizSwipeGesture" = "-int 2";
+        "com.apple.trackpad.fourFingerHorizSwipeGesture" = "-int 2";
+        "com.apple.trackpad.threeFingerVertSwipeGesture" = "-int 2";
+        "com.apple.trackpad.fourFingerVertSwipeGesture" = "-int 0";
+        "com.apple.trackpad.fourFingerPinchSwipeGesture" = "-int 0";
+        "com.apple.trackpad.twoFingerDoubleTapGesture" = "-int 1";
+        "com.apple.trackpad.threeFingerTapGesture" = "-int 2";
+        "com.apple.trackpad.twoFingerFromRightEdgeSwipeGesture" = "-int 0";
+        "com.apple.trackpad.pinchGesture" = "-bool true";
+        "com.apple.trackpad.rotateGesture" = "-bool true";
+        "com.apple.trackpad.threeFingerDragGesture" = "-bool false";
+        "com.apple.trackpad.momentumScroll" = "-bool true";
+        "com.apple.mouse.tapBehavior" = "-int 1";
+      }
+  );
+
+  activateSettings = "/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings";
+in
 {
   # TouchID for sudo
   security.pam.services.sudo_local.touchIdAuth = true;
@@ -255,6 +287,16 @@
     # install rosetta 2
     activationScripts.extraActivation.text = ''
       softwareupdate --install-rosetta --agree-to-license
+    '';
+
+    # Apply trackpad gestures live after writing plists, including ByHost mirrors.
+    activationScripts.postActivation.text = lib.mkAfter ''
+      ${hostTrackpadWrites}
+
+      if [ -x ${activateSettings} ]; then
+        ${runAsUser "${activateSettings} -u"} || \
+          echo >&2 "warning: activateSettings failed (no GUI session?); trackpad prefs will apply at next login"
+      fi
     '';
   };
 }
