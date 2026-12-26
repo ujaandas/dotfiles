@@ -11,6 +11,7 @@ format:
 # Run static analysis and linting
 lint:
     statix check
+    deadnix --fail .
 
 # Validate flake syntax, inputs, and outputs
 check:

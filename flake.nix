@@ -22,7 +22,6 @@
 
   outputs =
     inputs@{
-      self,
       nixpkgs,
       home-manager,
       darwin,
@@ -88,8 +87,11 @@
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
+            deadnix
             just
             nh
+            nix-output-monitor
+            nix-tree
             nixfmt-tree
             statix
           ];
