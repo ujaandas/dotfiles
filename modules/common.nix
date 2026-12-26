@@ -5,10 +5,6 @@
 {
   nix = {
     enable = true;
-    gc = {
-      automatic = true;
-      options = "--delete-older-than 30d";
-    };
     settings = {
       experimental-features = [
         "nix-command"
@@ -17,6 +13,14 @@
       warn-dirty = false;
     };
     channel.enable = false;
+  };
+
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      extraArgs = "--keep 5 --keep-since 7d";
+    };
   };
 
   fonts.packages = with pkgs; [

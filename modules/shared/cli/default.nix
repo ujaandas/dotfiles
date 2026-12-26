@@ -87,8 +87,6 @@
       enableZshIntegration = true;
     };
 
-    nh.enable = true;
-
     direnv = {
       enable = true;
       enableZshIntegration = true;
