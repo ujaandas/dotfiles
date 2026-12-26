@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   ...
 }:
@@ -33,6 +34,11 @@
     zoxide = {
       enable = true;
       enableZshIntegration = true;
+    };
+
+    nh = {
+      enable = true;
+      flake = "${config.home.homeDirectory}/Dev/Dotfiles";
     };
 
     direnv = {
