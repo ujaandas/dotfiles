@@ -1,6 +1,6 @@
 { ... }: {
   imports = [
-    ./firefox
+    ./firefox.nix
     ./kitty.nix
     ./vscodium.nix
   ];

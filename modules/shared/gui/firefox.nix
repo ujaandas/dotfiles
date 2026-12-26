@@ -21,36 +21,21 @@
       ];
 
       settings = {
-        # Sidebar / vertical tabs
+        # Vertical tabs on the right
         "sidebar.revamp" = true;
         "sidebar.verticalTabs" = true;
-        "sidebar.position_start" = false; # tabs on the right
-        "sidebar.visibility" = "expand-on-hover";
-        "sidebar.animation.enabled" = true;
-        "sidebar.animation.duration-ms" = 150;
+        "sidebar.position_start" = false;
 
-        # Tab groups
+        # Native tab groups
         "browser.tabs.groups.enabled" = true;
 
         # Preserve pinned tabs and groups across restarts
-        "browser.startup.page" = 3; # restore previous session
+        "browser.startup.page" = 3;
         "browser.sessionstore.resume_from_crash" = true;
 
         # Auto-enable Nix-installed extensions
         "extensions.autoDisableScopes" = 0;
-
-        # Compact density / Zen-like chrome
-        "browser.compactmode.show" = true;
-        "browser.uidensity" = 1;
-
-        # Keep bookmarks bar available to the autohide toolbox CSS
-        "browser.toolbars.bookmarks.visibility" = "always";
-
-        # Needed for userChrome customizations
-        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
-
-      userChrome = builtins.readFile ./autohide_toolbox.css + "\n" + builtins.readFile ./zen.css;
     };
   };
 }
