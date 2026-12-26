@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   ...
 }:
 {
@@ -8,8 +9,52 @@
 
     autocd = true;
     enableCompletion = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
+    autosuggestion = {
+      enable = true;
+      highlight = "fg=#6c7086";
+    };
+
+    syntaxHighlighting = {
+      enable = true;
+      styles = {
+        comment = "fg=#6c7086";
+        default = "fg=#cdd6f4";
+        unknown-token = "fg=#f38ba8";
+        reserved-word = "fg=#cba6f7";
+        alias = "fg=#fab387";
+        builtin = "fg=#f38ba8";
+        function = "fg=#89b4fa";
+        command = "fg=#a6e3a1";
+        precommand = "fg=#89b4fa";
+        hashed-command = "fg=#a6e3a1";
+        path = "fg=#94e2d5";
+        path_prefix = "fg=#94e2d5";
+        globbing = "fg=#b4befe";
+        history-expansion = "fg=#cba6f7";
+        single-hyphen-option = "fg=#89b4fa";
+        double-hyphen-option = "fg=#89b4fa";
+        back-quoted-argument = "fg=#f9e2af";
+        single-quoted-argument = "fg=#a6e3a1";
+        double-quoted-argument = "fg=#a6e3a1";
+        dollar-quoted-argument = "fg=#f9e2af";
+        dollar-double-quoted-argument = "fg=#f9e2af";
+        back-double-quoted-argument = "fg=#f9e2af";
+        back-dollar-quoted-argument = "fg=#f9e2af";
+        assign = "fg=#89b4fa";
+        redirection = "fg=#f38ba8";
+        exec-descriptor = "fg=#f38ba8";
+        backslash-escape = "fg=#f9e2af";
+        arg = "fg=#cdd6f4";
+      };
+    };
+
+    plugins = [
+      {
+        name = "fzf-tab";
+        src = pkgs.zsh-fzf-tab;
+        file = "share/fzf-tab/fzf-tab.plugin.zsh";
+      }
+    ];
 
     history = {
       size = 10000;
