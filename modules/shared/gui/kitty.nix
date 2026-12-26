@@ -8,7 +8,7 @@ _: {
       size = 14;
     };
 
-    themeFile = "Catppuccin-Macchiato";
+    themeFile = "Catppuccin-Mocha";
 
     shellIntegration = {
       enableZshIntegration = true;
