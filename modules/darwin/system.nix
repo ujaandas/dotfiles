@@ -15,7 +15,7 @@
 
     defaults = {
       NSGlobalDomain = {
-        AppleEnableSwipeNavigateWithScrolls = false; # use three-finger spaces instead
+        AppleEnableSwipeNavigateWithScrolls = true; # required for horizontal space/full-screen swipe
         AppleICUForce24HourTime = false; # use 12hr time :)
         AppleInterfaceStyle = "Dark"; # dark mode
         AppleInterfaceStyleSwitchesAutomatically = true; # auto set light/dark mode
@@ -108,12 +108,12 @@
         TrackpadTwoFingerDoubleTapGesture = true; # smart zoom
         TrackpadTwoFingerFromRightEdgeSwipeGesture = 0; # disable right-edge swipe
 
-        # Swipe between full-screen apps/spaces with three fingers
+        # Swipe between full-screen apps/spaces
         TrackpadThreeFingerHorizSwipeGesture = 2;
+        TrackpadFourFingerHorizSwipeGesture = 2; # macOS also enables four-finger horizontal
         TrackpadThreeFingerVertSwipeGesture = 2; # swipe up for mission ctrl
 
-        # disable 4 finger stuff
-        TrackpadFourFingerHorizSwipeGesture = 0;
+        # disable other four-finger gestures
         TrackpadFourFingerPinchGesture = 0;
         TrackpadFourFingerVertSwipeGesture = 0;
 
