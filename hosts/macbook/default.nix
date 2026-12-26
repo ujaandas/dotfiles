@@ -9,11 +9,6 @@
 
   system.stateVersion = 7;
 
-  users.users.${username} = {
-    name = username;
-    home = "/Users/${username}";
-  };
-
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
