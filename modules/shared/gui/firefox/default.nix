@@ -46,12 +46,11 @@
         # Keep bookmarks bar available to the autohide toolbox CSS
         "browser.toolbars.bookmarks.visibility" = "always";
 
-        # Needed for userChrome/userContent customizations
+        # Needed for userChrome customizations
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
 
       userChrome = builtins.readFile ./autohide_toolbox.css + "\n" + builtins.readFile ./zen.css;
-      userContent = builtins.readFile ./userContent.css;
     };
   };
 }

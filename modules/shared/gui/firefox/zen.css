@@ -1,17 +1,13 @@
 /* Zen-inspired Catppuccin Mocha chrome for Firefox. */
 
 :root {
-  --zen-crust: #11111b;
   --zen-mantle: #181825;
   --zen-base: #1e1e2e;
   --zen-surface0: #313244;
   --zen-surface1: #45475a;
-  --zen-overlay0: #6c7086;
   --zen-subtext0: #a6adc8;
   --zen-text: #cdd6f4;
   --zen-lavender: #b4befe;
-  --zen-blue: #89b4fa;
-  --zen-red: #f38ba8;
   --zen-border: #45475a;
 }
 
@@ -53,7 +49,7 @@
   border-color: var(--zen-lavender) !important;
 }
 
-/* Compact rounded vertical tabs */
+/* Compact rounded vertical tabs and sidebar */
 #tabbrowser-tabs {
   scrollbar-width: none !important;
 }
@@ -61,9 +57,6 @@
 #tabbrowser-tabs .tab-background {
   border-radius: 8px !important;
   margin-inline: 4px !important;
-  transition:
-    background-color 120ms ease,
-    box-shadow 120ms ease !important;
 }
 
 #tabbrowser-tabs .tab:is([selected]) .tab-background {
@@ -83,8 +76,4 @@
     background-color 120ms ease,
     border-color 120ms ease,
     opacity 120ms ease !important;
-}
-
-toolbarseparator {
-  border-color: var(--zen-surface1) !important;
 }
