@@ -83,7 +83,6 @@
         default = ./modules/darwin;
         common = ./modules/common.nix;
         system = ./modules/darwin/system.nix;
-        homebrew = ./modules/darwin/homebrew.nix;
       };
 
       devShells = forEachSystem (pkgs: {
