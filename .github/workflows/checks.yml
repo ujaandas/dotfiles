@@ -2,7 +2,10 @@ name: Checks
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -41,3 +44,26 @@ jobs:
           else
             nix eval .#nixosConfigurations.wsl.config.system.build.toplevel.drvPath
           fi
+
+  build:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            attr: nixosConfigurations.wsl
+          - os: macos-latest
+            attr: darwinConfigurations.macbook
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32.1.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Build host toplevel
+        run: nix build --no-link --print-out-paths ".#${{ matrix.attr }}.config.system.build.toplevel"
