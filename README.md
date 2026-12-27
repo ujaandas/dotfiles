@@ -110,7 +110,7 @@ Then `nh home switch .#you` or `home-manager switch --flake .#you`.
 
 Flake exports:
 
-- `homeManagerModules.default` — all shared CLI tools/configs; also granular `zsh`, `eza`, `fastfetch`, `fzf`, `git`, `lazygit`, `opencode`, `tmux`, `vim`, `kitty`, `firefox`, `discord`, plus `gui` and `all`.
+- `homeManagerModules.default` — all shared CLI tools/configs; also granular `zsh`, `eza`, `fastfetch`, `fzf`, `git`, `lazygit`, `opencode`, `tmux`, `vim`, `kitty`, `zen`, `discord`, plus `gui` and `all`.
 - `nixosModules.default` — generic NixOS baseline; `common` for only OS-level shared settings.
 - `darwinModules.default` — Darwin baseline; `common`, `system`, `borders`, `mullvad` for granular use.
 - `devShells` and `formatter`.
@@ -132,6 +132,6 @@ specialArgs = { username = "you"; };
 ## Notes
 
 - Packages are free-software-only, except `discord` on macbook. `mullvad` CLI/daemon is included, with the NixOS service and macOS launchd daemon enabled automatically.
-- Firefox keeps right-side vertical tabs, tab groups, session restore, and a pinned uBlock Origin; pinned tabs, saved groups, and Sync/Backup are one-time profile state (`about:profiles`).
+- Zen Browser is the default browser on macbook; uBlock Origin is installed through the extension policy.
 - `nh` gets `NH_FLAKE` from `.envrc`; hostnames match flake outputs so `nh darwin switch` / `nh os switch` can infer the host.
 - CI runs flake evaluation, lint, format check, and host evaluation on pull requests and pushes to `main`; pushes to `main` and manual dispatches also build both host toplevels on Linux and macOS.

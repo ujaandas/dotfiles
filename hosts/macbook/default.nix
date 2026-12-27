@@ -29,8 +29,8 @@
       imports = [
         ../../modules/shared/cli
         ../../modules/shared/gui/discord.nix
-        ../../modules/shared/gui/firefox.nix
         ../../modules/shared/gui/kitty.nix
+        ../../modules/shared/gui/zen.nix
       ];
 
       home.packages = [ pkgs.rectangle ];

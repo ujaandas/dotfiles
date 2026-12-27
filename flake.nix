@@ -18,6 +18,14 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
   };
 
   outputs =
@@ -26,6 +34,7 @@
       home-manager,
       darwin,
       wsl,
+      zen-browser,
       ...
     }:
     let
@@ -47,6 +56,7 @@
         inherit specialArgs;
         modules = [
           home-manager.darwinModules.home-manager
+          { home-manager.sharedModules = [ zen-browser.homeModules.twilight ]; }
           ./hosts/macbook
         ];
       };
@@ -75,7 +85,7 @@
         tmux = ./modules/shared/cli/tmux.nix;
         vim = ./modules/shared/cli/vim.nix;
         kitty = ./modules/shared/gui/kitty.nix;
-        firefox = ./modules/shared/gui/firefox.nix;
+        zen = ./modules/shared/gui/zen.nix;
         discord = ./modules/shared/gui/discord.nix;
       };
 
