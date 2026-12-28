@@ -6,7 +6,6 @@
 {
   imports = [
     ../common.nix
-    ./borders.nix
     ./mullvad.nix
     ./system.nix
   ];

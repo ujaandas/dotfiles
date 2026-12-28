@@ -7,7 +7,7 @@ Nix-first configuration for my `macbook` (nix-darwin) and `wsl` (NixOS-WSL) host
 - `modules/common.nix` — shared OS-level Nix settings, fonts, and `nh clean` schedule
 - `modules/shared/cli/` — Home Manager CLI tools/configs, auto-imported for every host
 - `modules/shared/gui/` — opt-in GUI modules, imported explicitly per host
-- `modules/darwin/` — macOS system settings, user, JankyBorders, and Mullvad daemon
+- `modules/darwin/` — macOS system settings, user, and Mullvad daemon
 - `modules/nixos/` — generic NixOS baseline
 - `hosts/` — host entrypoints (`macbook`, `wsl`)
 - `flake.nix` — host outputs plus reusable module exports
@@ -112,7 +112,7 @@ Flake exports:
 
 - `homeManagerModules.default` — all shared CLI tools/configs; also granular `zsh`, `eza`, `fastfetch`, `fzf`, `git`, `lazygit`, `opencode`, `tmux`, `vim`, `kitty`, `zen`, `discord`, plus `gui` and `all`.
 - `nixosModules.default` — generic NixOS baseline; `common` for only OS-level shared settings.
-- `darwinModules.default` — Darwin baseline; `common`, `system`, `borders`, `mullvad` for granular use.
+- `darwinModules.default` — Darwin baseline; `common`, `system`, `mullvad` for granular use.
 - `devShells` and `formatter`.
 
 For `nixosModules` / `darwinModules`, pass `username` via `specialArgs`:

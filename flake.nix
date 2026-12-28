@@ -56,7 +56,7 @@
         inherit specialArgs;
         modules = [
           home-manager.darwinModules.home-manager
-          { home-manager.sharedModules = [ zen-browser.homeModules.twilight ]; }
+          { home-manager.sharedModules = [ zen-browser.homeModules.beta ]; }
           ./hosts/macbook
         ];
       };
@@ -96,7 +96,6 @@
 
       darwinModules = {
         default = ./modules/darwin;
-        borders = ./modules/darwin/borders.nix;
         common = ./modules/common.nix;
         mullvad = ./modules/darwin/mullvad.nix;
         system = ./modules/darwin/system.nix;
