@@ -10,7 +10,11 @@ _: {
         scrollbar = false;
         thinking = "hide";
       };
-      animations = true;
+      cursor = {
+        style = "underline";
+        blinking = false;
+      };
+      animations = false;
     };
 
     settings = {
