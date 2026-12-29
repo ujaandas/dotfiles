@@ -26,6 +26,11 @@
         home-manager.follows = "home-manager";
       };
     };
+
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -35,6 +40,7 @@
       darwin,
       wsl,
       zen-browser,
+      agenix,
       ...
     }:
     let
@@ -56,6 +62,7 @@
         inherit specialArgs;
         modules = [
           home-manager.darwinModules.home-manager
+          agenix.darwinModules.default
           { home-manager.sharedModules = [ zen-browser.homeModules.beta ]; }
           ./hosts/macbook
         ];
@@ -67,6 +74,7 @@
         modules = [
           wsl.nixosModules.default
           home-manager.nixosModules.home-manager
+          agenix.nixosModules.default
           ./hosts/wsl
         ];
       };
@@ -104,7 +112,7 @@
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            age
+            agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
             deadnix
             just
             nh
