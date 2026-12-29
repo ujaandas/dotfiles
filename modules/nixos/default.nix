@@ -1,29 +1,26 @@
 {
   lib,
   pkgs,
-  config,
+  username,
   ...
 }:
 {
   imports = [
-    ../shared # Pull in all base options
+    ../common.nix
   ];
 
-  config = {
-    # NixOS-specific Nix settings
-    nixpkgs.hostPlatform = "x86_64-linux";
-    system.stateVersion = "25.05";
+  # Install git system-wide
+  programs.git.enable = true;
 
-    # Install git system-wide
-    programs.git.enable = true;
+  # Mullvad VPN daemon and CLI service
+  services.mullvad-vpn.enable = true;
 
-    # Configure userspace
-    users.users.${config.nots.username} = {
-      name = config.nots.username;
-      isNormalUser = true;
-      home = "/home/${config.nots.username}";
-      shell = pkgs.zsh;
-      uid = lib.mkForce 1001;
-    };
+  # Configure userspace
+  users.users.${username} = {
+    name = username;
+    isNormalUser = true;
+    home = "/home/${username}";
+    shell = pkgs.zsh;
+    uid = lib.mkForce 1001;
   };
 }

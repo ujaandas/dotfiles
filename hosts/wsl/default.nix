@@ -1,4 +1,5 @@
 {
+  username,
   ...
 }:
 {
@@ -6,24 +7,32 @@
     ../../modules/nixos
   ];
 
-  wsl.enable = true;
-  wsl.defaultUser = "ooj";
+  system.stateVersion = "26.11";
+
+  networking.hostName = "wsl";
+
+  wsl = {
+    enable = true;
+    defaultUser = username;
+  };
 
   programs.nix-ld.enable = true;
 
   boot.enableContainers = true;
   virtualisation.containers.enable = true;
 
-  # Choose features
-  nots.features = {
-    # Shared packages
-    getStdCliPkgs = true;
-    getStdGuiPkgs = false;
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit username; };
+    backupFileExtension = "bak";
 
-    # Custom packages
-    vim.enable = true;
-    tmux.enable = true;
-    zsh.enable = true;
-    vscodium.enable = true;
+    users.${username} = {
+      imports = [
+        ../../modules/shared/cli
+      ];
+
+      home.stateVersion = "26.11";
+    };
   };
 }

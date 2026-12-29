@@ -1,5 +1,6 @@
 {
   pkgs,
+  username,
   ...
 }:
 {
@@ -7,32 +8,33 @@
     ../../modules/darwin
   ];
 
-  # Choose features
-  nots.features = {
-    # System settings
-    useTouchIdSudo = true;
-    useSaneSystemSettings = true;
+  system.stateVersion = 7;
 
-    # Shared packages
-    getStdCliPkgs = true;
-    getStdGuiPkgs = true;
+  # Discord is unfree; allow only this package by name.
+  nixpkgs.config.allowUnfreePredicate = pkg: pkgs.lib.getName pkg == "discord";
 
-    # Custom packages
-    vim.enable = true;
-    tmux.enable = true;
-    zsh.enable = true;
-    kitty.enable = true;
-    vscodium.enable = true;
+  networking = {
+    hostName = "macbook";
+    computerName = "macbook";
+    localHostName = "macbook";
+  };
 
-    # Darwin-specific packages
-    extraPackages = with pkgs; [
-      obsidian
-      rectangle
-    ];
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit username; };
+    backupFileExtension = "bak";
 
-    # Not on nixpkgs, use Homebrew cask
-    extraCasks = [
-      "alfred"
-    ];
+    users.${username} = {
+      imports = [
+        ../../modules/shared/cli
+        ../../modules/shared/gui/discord.nix
+        ../../modules/shared/gui/kitty.nix
+        ../../modules/shared/gui/zen.nix
+      ];
+
+      home.packages = [ pkgs.rectangle ];
+      home.stateVersion = "26.11";
+    };
   };
 }

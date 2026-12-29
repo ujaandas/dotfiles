@@ -1,155 +1,120 @@
 {
-  description = "Example nix-darwin + nixos flake";
+  description = "Nix-first dotfiles";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-
-    darwin = {
-      url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    wsl.url = "github:nix-community/NixOS-WSL/main";
 
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
-
-    homebrew-bundle = {
-      url = "github:homebrew/homebrew-bundle";
-      flake = false;
-    };
-    homebrew-core = {
-      url = "github:homebrew/homebrew-core";
-      flake = false;
-    };
-    homebrew-cask = {
-      url = "github:homebrew/homebrew-cask";
-      flake = false;
+    darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
-    agenix.url = "github:ryantm/agenix";
+    wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
   };
 
   outputs =
     inputs@{
-      self,
       nixpkgs,
+      home-manager,
       darwin,
       wsl,
-      home-manager,
-      nix-homebrew,
-      agenix,
+      zen-browser,
       ...
     }:
     let
       username = "ooj";
-
       systems = [
-        "x86_64-linux"
         "aarch64-darwin"
+        "x86_64-linux"
       ];
 
-      forSystems =
-        f:
-        builtins.listToAttrs (
-          map (system: {
-            name = system;
-            value = f system;
-          }) systems
-        );
+      forEachSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-      mkScripts =
-        pkgs:
-        let
-          mkScript =
-            name: text:
-            pkgs.writeShellApplication {
-              inherit name text;
-              runtimeInputs = with pkgs; [
-                nixfmt-tree
-                statix
-              ];
-            };
-        in
-        {
-          format = mkScript "format" "treefmt --walk git";
-          lint = mkScript "lint" "statix check --ignore result .direnv";
-          check = mkScript "check" "nix flake check";
-          test-all = mkScript "test-all" "check && format && lint";
-          rebuild-os = mkScript "rebuild-os" ''
-            case "$(uname)" in
-              Darwin)
-                sudo darwin-rebuild switch --flake .#${username}
-                ;;
-              Linux)
-                sudo nixos-rebuild switch --flake .#${username}
-                ;;
-            esac
-          '';
-          rebuild = mkScript "rebuild" "test-all && rebuild-os";
-        };
+      specialArgs = inputs // {
+        inherit username;
+      };
     in
     {
+      darwinConfigurations.macbook = darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        inherit specialArgs;
+        modules = [
+          home-manager.darwinModules.home-manager
+          { home-manager.sharedModules = [ zen-browser.homeModules.beta ]; }
+          ./hosts/macbook
+        ];
+      };
+
+      nixosConfigurations.wsl = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        inherit specialArgs;
+        modules = [
+          wsl.nixosModules.default
+          home-manager.nixosModules.home-manager
+          ./hosts/wsl
+        ];
+      };
+
+      homeManagerModules = {
+        default = ./modules/shared/cli;
+        gui = ./modules/shared/gui;
+        all = ./modules/shared;
+        zsh = ./modules/shared/cli/zsh.nix;
+        eza = ./modules/shared/cli/eza.nix;
+        fastfetch = ./modules/shared/cli/fastfetch.nix;
+        fzf = ./modules/shared/cli/fzf.nix;
+        git = ./modules/shared/cli/git.nix;
+        lazygit = ./modules/shared/cli/lazygit.nix;
+        opencode = ./modules/shared/cli/opencode.nix;
+        tmux = ./modules/shared/cli/tmux.nix;
+        vim = ./modules/shared/cli/vim.nix;
+        kitty = ./modules/shared/gui/kitty.nix;
+        zen = ./modules/shared/gui/zen.nix;
+        discord = ./modules/shared/gui/discord.nix;
+      };
+
       nixosModules = {
-        nots = ./modules/nixos;
-        shared = ./modules/shared;
-        default = self.nixosModules.nots;
+        default = ./modules/nixos;
+        common = ./modules/common.nix;
       };
 
       darwinModules = {
-        nots = ./modules/darwin;
-        shared = ./modules/shared;
-        default = self.darwinModules.nots;
+        default = ./modules/darwin;
+        common = ./modules/common.nix;
+        mullvad = ./modules/darwin/mullvad.nix;
+        system = ./modules/darwin/system.nix;
       };
 
-      # OS-specific configs
-      nixosConfigurations.${username} = nixpkgs.lib.nixosSystem {
-        specialArgs = inputs // {
-          inherit username;
-        };
-        modules = [
-          ./hosts/wsl
-          wsl.nixosModules.default
-          home-manager.nixosModules.home-manager
-        ];
-      };
-
-      darwinConfigurations.${username} = darwin.lib.darwinSystem {
-        specialArgs = inputs // {
-          inherit username;
-        };
-        modules = [
-          ./hosts/macbook
-          agenix.nixosModules.default
-          home-manager.darwinModules.home-manager
-          nix-homebrew.darwinModules.nix-homebrew
-        ];
-      };
-
-      packages = forSystems (
-        system:
-        let
-          scripts = mkScripts nixpkgs.legacyPackages.${system};
-        in
-        scripts
-        // {
-          default = nixpkgs.legacyPackages.${system}.symlinkJoin {
-            name = "scripts";
-            paths = builtins.attrValues scripts;
-          };
-        }
-      );
-
-      devShells = forSystems (system: {
-        default = nixpkgs.legacyPackages.${system}.mkShell {
-          buildInputs = builtins.attrValues self.packages.${system};
+      devShells = forEachSystem (pkgs: {
+        default = pkgs.mkShell {
+          packages = with pkgs; [
+            deadnix
+            just
+            nh
+            nix-output-monitor
+            nix-tree
+            nixfmt-tree
+            statix
+          ];
         };
       });
 
+      formatter = forEachSystem (pkgs: pkgs.nixfmt-tree);
     };
 }

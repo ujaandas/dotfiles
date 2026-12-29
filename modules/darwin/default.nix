@@ -1,28 +1,27 @@
-{ lib, config, ... }:
+{
+  lib,
+  username,
+  ...
+}:
 {
   imports = [
-    ../shared # Pull in all base options
-    ./system.nix # Get system settings
-    ./homebrew.nix # Get Homebrew stuff
+    ../common.nix
+    ./mullvad.nix
+    ./system.nix
   ];
 
-  config = {
-    # Darwin-specific Nix settings
-    nixpkgs.hostPlatform = "aarch64-darwin";
+  system.primaryUser = username;
 
-    # Darwin-specific HM settings
-    home-manager = {
-      sharedModules = [
-        { targets.darwin.linkApps.enable = false; }
-      ];
-      users.${config.nots.username}.home.homeDirectory = lib.mkForce "/Users/${config.nots.username}";
-    };
+  home-manager = {
+    sharedModules = [
+      # Keep Home Manager from linking GUI apps into /Applications
+      { targets.darwin.linkApps.enable = false; }
+    ];
+    users.${username}.home.homeDirectory = lib.mkForce "/Users/${username}";
+  };
 
-    # Configure userspace
-    users.users.${config.nots.username} = {
-      name = config.nots.username;
-      home = "/Users/${config.nots.username}";
-      isHidden = false;
-    };
+  users.users.${username} = {
+    name = username;
+    home = "/Users/${username}";
   };
 }

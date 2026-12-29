@@ -1,0 +1,69 @@
+name: Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32.1.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Evaluate flake
+        run: nix flake check --all-systems --no-build
+
+      - name: Lint
+        run: nix develop . --command just lint
+
+      - name: Check formatting
+        run: nix develop . --command treefmt --ci --walk git
+
+      - name: Evaluate host configuration
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            nix eval .#darwinConfigurations.macbook.config.system.build.toplevel.drvPath
+          else
+            nix eval .#nixosConfigurations.wsl.config.system.build.toplevel.drvPath
+          fi
+
+  build:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            attr: nixosConfigurations.wsl
+          - os: macos-latest
+            attr: darwinConfigurations.macbook
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32.1.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Build host toplevel
+        run: nix build --no-link --print-out-paths ".#${{ matrix.attr }}.config.system.build.toplevel"
