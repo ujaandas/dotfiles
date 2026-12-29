@@ -9,7 +9,7 @@
 
   system.stateVersion = "26.11";
 
-  age.identityPaths = [ "/home/${username}/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/home/${username}/.config/age/keys.txt" ];
 
   networking.hostName = "wsl";
 

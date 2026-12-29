@@ -10,7 +10,7 @@
 
   system.stateVersion = 7;
 
-  age.identityPaths = [ "/Users/${username}/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/Users/${username}/.config/age/keys.txt" ];
 
   # Discord is unfree; allow only this package by name.
   nixpkgs.config.allowUnfreePredicate = pkg: pkgs.lib.getName pkg == "discord";

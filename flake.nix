@@ -112,6 +112,7 @@
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
+            age
             agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
             deadnix
             just
