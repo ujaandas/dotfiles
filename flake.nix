@@ -104,6 +104,7 @@
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
+            age
             deadnix
             just
             nh
