@@ -3,7 +3,11 @@ pkgs.writeShellApplication {
   name = "mullvad-login";
   runtimeInputs = [ pkgs.mullvad ];
   text = ''
-    secret=/run/agenix/mullvad-account
+    if [[ $# -ne 1 ]]; then
+      echo "usage: mullvad-login SECRET_FILE" >&2
+      exit 2
+    fi
+    secret="$1"
 
     if [[ ! -r "$secret" ]]; then
       echo "mullvad-login: $secret is not readable" >&2

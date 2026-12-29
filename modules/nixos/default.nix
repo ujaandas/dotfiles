@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   username,
@@ -32,7 +33,7 @@ in
     after = [ "mullvad-daemon.service" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${mullvadLogin}/bin/mullvad-login";
+      ExecStart = "${mullvadLogin}/bin/mullvad-login ${lib.escapeShellArg config.age.secrets.mullvad-account.path}";
       Restart = "on-failure";
       RestartSec = "30s";
     };

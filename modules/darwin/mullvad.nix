@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   mullvadLogin = import ../../pkgs/mullvad-login.nix { inherit pkgs; };
 in
@@ -22,7 +27,7 @@ in
   };
 
   launchd.daemons.mullvad-login = {
-    command = "${mullvadLogin}/bin/mullvad-login";
+    command = "${mullvadLogin}/bin/mullvad-login ${lib.escapeShellArg config.age.secrets.mullvad-account.path}";
     serviceConfig = {
       RunAtLoad = true;
       KeepAlive.SuccessfulExit = false;
