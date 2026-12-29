@@ -1,7 +1,13 @@
 _: {
   programs.git = {
     enable = true;
-    settings.init.defaultBranch = "main";
+    settings = {
+      init.defaultBranch = "main";
+      user = {
+        name = "Ujaan Das";
+        email = "ujaandas03@gmail.com";
+      };
+    };
   };
 
   programs.delta = {
