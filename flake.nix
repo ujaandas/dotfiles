@@ -115,6 +115,7 @@
             age
             agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
             deadnix
+            git
             just
             nh
             nix-output-monitor
