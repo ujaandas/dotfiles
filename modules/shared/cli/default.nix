@@ -31,6 +31,7 @@
   xdg.enable = true;
 
   programs = {
+    gh.enable = true;
     home-manager.enable = true;
     bat = {
       enable = true;
