@@ -115,6 +115,7 @@
             age
             agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
             deadnix
+            gh
             git
             just
             nh
